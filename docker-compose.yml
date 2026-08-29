@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: pg_practice
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: practice_user
+      POSTGRES_PASSWORD: practice_pass
+      POSTGRES_DB: practice_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_practice_data:/var/lib/postgresql/data
+
+  dbgate:
+    image: dbgate/dbgate
+    container_name: dbgate_practice
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - dbgate_data:/root/.dbgate
+    depends_on:
+      - postgres
+
+volumes:
+  pg_practice_data:
+  dbgate_data:
